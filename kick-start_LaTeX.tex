@@ -1,36 +1,33 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[a4paper,12pt]{article}
 
-% Importing some packages
-\usepackage{color} %red, green, blue, yellow, cyan, magenta, black, white
-\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
-\usepackage{bookmark}
+% Import some packages
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage[margin=1in,includeheadfoot]{geometry}
+
 \usepackage{babel}
 \usepackage{alphabeta}
+
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+
 \usepackage{mathtools}
 \usepackage{amssymb}
-\usepackage{graphicx}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{subcaption}
-\usepackage{parskip}
-\usepackage{geometry}
-\usepackage{float}
-\usepackage{environ}
 \usepackage{bm}
+
 \usepackage{enumitem}
-\usepackage{lmodern}
-\usepackage{mathrsfs}
+\usepackage{parskip}
 
-
-% Configure the page layout
-\geometry{top=1in,bottom=1in,left=1in,right=1in,headsep=20pt,headheight=15pt,footskip=0.5in,nomarginpar,heightrounded}
 
 % Configure how sparse are the text lines between them in the document
-\renewcommand{\baselinestretch}{1.3}
+\renewcommand{\baselinestretch}{1.2}
 
-% Configure where are the files that we will include with `\includegraphics{...}`. It still works if the imported file is in the same directory as this tex file.
+% Configure where are the files that we will include with `\includegraphics{...}` (it still works if the imported file is in the same directory as this tex file)
 \graphicspath{{./Imported_files}}
 
 % Title, author
@@ -46,8 +43,12 @@
 \let\Im\relax
 \DeclareMathOperator{\Im}{Im}
 \DeclareMathOperator{\sinc}{sinc}
-\DeclareMathOperator*{\argmin}{arg\,min} % the `*` here and below is used to make the subscript (if used) to appear totally under the operator instead of low right
+\DeclareMathOperator*{\argmin}{arg\,min} % the `*` here makes subscripts in "display-style" math (explained below) appear below the operator instead at the lower right
 \DeclareMathOperator*{\argmax}{arg\,max}
+
+% You may use `\newcommand` to define your own commands (which are called "macros") to avoid repeating code.
+% `\newcommand` can also define commands that accept arguments for better code abstraction.
+% For example...
 
 % Define some math util commands
 \newcommand{\Z}{\mathbb{Z}} % `\mathbb` is a font family (used in math mode)
@@ -58,32 +59,14 @@
 
 % The defined commands above cannot be used outside math mode (due to `\mathbb` and `\vec` that require math mode, it's not a restriction of `\newcommand`). `\newcommand` can be used generally.
 
-% (Ignore this, it's just some messed up latex to define the command after it)
-% Handle spacing for overset
-\makeatletter
-\newcommand{\ovsp}{\undefined}
-\newcommand{\ovval}{\undefined}
-\newlength{\@wholelength}
-\newlength{\@symbollength}
-\newcommand{\oversetsetup}[2]{
-    \settowidth{\@wholelength}{$\displaystyle \overset{#1}{#2}$}
-    \settowidth{\@symbollength}{$\displaystyle #2$}
-    \addtolength{\@wholelength}{-\@symbollength}
-    \setlength{\@wholelength}{0.5\@wholelength}
-    \renewcommand{\ovsp}{\hspace*{\@wholelength}}
-    \renewcommand{\ovval}{\overset{\mathclap{#1}}{#2}}
-}
-\makeatother
-
-% A custom command for `\overset` (demonstrated below)
-\newcommand{\noleftspaceoverset}[2]{\oversetsetup{#1}{#2}\ovval\ovsp}
+% `\newcommand` can be used whenever you want, either before or after `\begin{document}`, at any point.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
 
-% The code before `\begin{document}` is called the "preamble"
-% Now (after `\begin{document}`) we start to add content into our document
+% The code before `\begin{document}` is called the "preamble".
+% Now (after `\begin{document}`) we start to add content into our document.
 
 
 % Creates a formated by latex document title using the title and author we've specified above
@@ -103,12 +86,12 @@
 
 Μπορούμε να γράψουμε και ελληνικά, αλλά συνεχίζω με αγγλικά γιατί τα ελληνικά με ταλαιπωρούν στον editor που χρησιμοποιώ.
 
-% Ampersand (&) is a special character in latex, use `\&` if you want to write it
+% Ampersand (&) is a special character in latex, use `\&` if you want to write it; the same holds for the dollar sign ($)
 The purpose of this demo is to be simple \& minimal in code yet cover all essential use cases.
 
 Text quoting: `single quotes' and ``double quotes''
 
-\textbf{Boldface text}. \textit{Italized text}. \underline{Underlined text}. (Avoid underlined text if formal writing, it is ugly.)
+\textbf{Boldface text}. \textit{Italized text}. \underline{Underlined text}.\footnote{Underlining is generally avoided in formal writing, as it can be visually distracting.}
 
 A single new line in code
 does nothing.
@@ -120,14 +103,15 @@ yet staying in the same paragraph. (Unusual to use in text.)
 
 Now, let's get down to math.
 
-Usually we need to write maths in two ways:
+Usually we need to write math in two ways:
 \begin{enumerate}
     \item Either within text (some symbols become smaller for better appearance)
     \item Or outside text
 \end{enumerate}
 
-% For within-text maths, we may include them either in $...$ or in \(...\)
-For example, within text math look like this \( \int_{- \infty}^{\infty} f (x) \: d x \) or $ \sum_{n= - \infty}^{\infty} a_n $, and outside text like this
+% For within-text math (called "text-style"), we may include them either in $...$ or in \(...\), choose whichever you like.
+% For outside-text math (called "display-style"), there are many ways, but the `align` environment is a good choice to stick with.
+For example, within-text math look like this \( \int_{- \infty}^{\infty} f (x) \: d x \) or $ \sum_{n= - \infty}^{\infty} a_n $, and outside-text math look like this
 \begin{align*}
     \int_{- \infty}^{\infty} f (x) \: d x \\
     \sum_{n= - \infty}^{\infty} a_n
@@ -150,14 +134,18 @@ Here are the same equations but numbered
 
 \subsection{Changing subsection just for show}
 
-% `align` is named that way because it can align nicely
-% All the equations in different lines are aligned at the point where the `&` character indicates
+% `align` is named that way because it can align equations nicely.
+% All the equations in different lines are aligned at the point where the `&` character indicates.
+% If `&` is omitted in a line, it is considered as implicit at the end of this line.
 
 Aligning equations
 \begin{align}
     F (x) &= \int_{- \infty}^{x} f (t) \: d t \\
           &= \int_{- \infty}^{0} f (t) \: d t + \int_{0}^{x} f (t) \: d t
 \end{align}
+
+% You may change the page if you are changing section for clarity
+\clearpage
 
 \section{Changing section just for show}
 
@@ -193,6 +181,9 @@ The figure \ref{fig:task1a_diagrams} shows some diagrams.
     \label{fig:task1a_diagrams}
 \end{figure}
 
+% Change the page
+\clearpage
+
 \section{Other Things}
 \label{sec:other_things} % A label to this section.
 
@@ -208,7 +199,7 @@ If we want to write some text in math mode it's going to be ugly if we do it dir
     \frac{numerator of the fraction}{denominator of the fraction} \ll \frac{\text{numerator of the fraction}}{\text{denominator of the fraction}} % better use `\text{...}` to leave math mode for a while
 \end{align*}
 
-In maths, the parentheses, etc, may be smaller than what's inside them, making it look ugly.
+In math, the parentheses or the square/curly brackets may be smaller than what they include, making it look ugly.
 \begin{align*}
     (\frac{1}{2} + \frac{1}{3}) \\
     [\frac{1}{2} + \frac{1}{3}] \\
@@ -229,7 +220,7 @@ Bullet points
 \begin{itemize}
     \item First bullet
     \item Second bullet
-    \item Of course we can write maths in here like this \( x^2 \) or like this
+    \item Of course we can write math in here like this \( x^2 \) or like this
         \begin{align*}
             x^2
         \end{align*}
@@ -240,7 +231,7 @@ Enumerated points
 \begin{enumerate}
     \item First thing
     \item Second thing
-    \item Of course we can write maths in here as well
+    \item Of course we can write math in here as well
     \item Last thing
 \end{enumerate}
 
@@ -250,38 +241,34 @@ Other stuff
     \leq, \geq, \ll, \gg \\
     \oplus, \odot \\
     \in, \not\in, \forall, \exists \\
-    \supseteq, \supset, \subseteq, \subset \\
-    f : \R^{n \times m} \to \C \\
+    \supseteq, \supset, \subseteq, \subset
+\end{align*}
+
+\begin{align*}
+    f : \R^{m \times n} \to \C \\
     \sqrt{\frac{1}{2}} \\
     | \frac{1}{2} |, \left| \frac{1}{2} \right|, \lVert \frac{1}{2} \rVert, \left\lVert \frac{1}{2} \right\rVert \\
+    \langle g, h \rangle, \left\langle \frac{g}{2}, h \right\rangle \\
     \Re (z), \Im (Z) \\
+    \Pr (A), \E [X] \\
     \sin x, \cos (x), \sinc (x) \\
     \log_{10} (x) \\
-    \max_{x}, \argmax_{x}, \min_x, \argmin_{x} \\ % single character after `_`, we can omit `{...}` if we want
-    x_{m_{k'}} \\
+    \lim_{x \to \infty} f (x) \\
+    \max_{x}, \argmax_{x}, \min_x, \argmin_{x} % single character after `_`, we can omit `{...}` if we want
+\end{align*}
+
+\begin{align*}
     \bar{h}, \hat{h}, \tilde{h} \\
-    \mathsf{SNR}^{\text{dB}}_{\text{Tx,4QAM}} \\
-    \langle g, h \rangle, \left\langle \frac{g}{2}, h \right\rangle \\
-    \Pr (A), \E [X] \\
-    x \in \Z, y \in \R, z \in \C \\
     \vec{a}, \rvec{g} \\
+    x \in \Z, y \in \R, z \in \C \\
+    x_{m_{k'}} \\
+    \mathsf{SNR}^{\text{dB}}_{\text{Tx,4QAM}} \\
     x \overset{\mathcal{F}}{\rightleftharpoons} X \\
     x (t) = \mathcal{F}^{-1} \{ X (f) \} \\
     \mathbf{x}, \bm{ξ \xi} % `\mathbf` doesn't work for greek letters (don't ask me why)
 \end{align*}
 
-\begin{align}
-    f (x) &= \text{some random algebra} \notag \\
-          &= \text{still some random algebra} \notag \\
-          &= e^x \label{eq:some_equation_name}
-\end{align}
-
-\begin{align*}
-    h (x) &= \underbrace{e^{-2 x} \cdot e^{3 x}}_{e^x} + \text{ some random algebra} \\
-          &= e^x + f (x) \\
-          &\noleftspaceoverset{\eqref{eq:some_equation_name}}{=} e^x + e^x \\ % if you change `\noleftspaceoverset` (our custom command) to `\overset` (the latex command) you will see the difference
-          &= 2 e^x
-\end{align*}
+For maths, one may prefer to use \( \ell \) instead of \( l \).
 
 \begin{align*}
     h (x) =
@@ -321,7 +308,7 @@ A block of code:
         gg & hhhh & ii
     \end{tabular}
 
-    \caption{Some descriptions}
+    \caption{Some description}
     \label{tab:some_label_different_from_the_others}
 \end{table}
 
@@ -330,5 +317,7 @@ For show, a reference to the above table: \ref{tab:some_label_different_from_the
 % Of course, in any case we can skip a `\label{...}` if we are never going to make a reference to it.
 
 For the \texttt{tabular} environment, check this out \url{https://www.tablesgenerator.com/}.
+
+This was a fast-track introduction to \LaTeX. You can also check this out (if you want) for more details \url{https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes} or just start using it immediately.
 
 \end{document}

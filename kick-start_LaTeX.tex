@@ -1,0 +1,334 @@
+\documentclass[12pt,a4paper]{article}
+
+% Importing some packages
+\usepackage{color} %red, green, blue, yellow, cyan, magenta, black, white
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{alphabeta}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{parskip}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{environ}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage{lmodern}
+\usepackage{mathrsfs}
+
+
+% Configure the page layout
+\geometry{top=1in,bottom=1in,left=1in,right=1in,headsep=20pt,headheight=15pt,footskip=0.5in,nomarginpar,heightrounded}
+
+% Configure how sparse are the text lines between them in the document
+\renewcommand{\baselinestretch}{1.3}
+
+% Configure where are the files that we will include with `\includegraphics{...}`. It still works if the imported file is in the same directory as this tex file.
+\graphicspath{{./Imported_files}}
+
+% Title, author
+\title{Kick-start \LaTeX}
+\author{Ioannis-Leonidas Steiakakis}
+
+% Configure the equation numbering to be like this: (<section_number>.<equation_number>)
+\numberwithin{equation}{section} % If you comment it out, then there will be the standard sequential numbering
+
+% (Re)define some math operators
+\let\Re\relax % Undefine the original `\Re` (it's ugly imho) to define it otherwise. We do this because `\DeclareMathOperator` will throw an error if the command that it defines already exists
+\DeclareMathOperator{\Re}{Re} % Define `\Re` as a math operator ("as a math operator" means that it is used in math mode and latex handles the spacing around it appropriately)
+\let\Im\relax
+\DeclareMathOperator{\Im}{Im}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator*{\argmin}{arg\,min} % the `*` here and below is used to make the subscript (if used) to appear totally under the operator instead of low right
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% Define some math util commands
+\newcommand{\Z}{\mathbb{Z}} % `\mathbb` is a font family (used in math mode)
+\newcommand{\R}{\mathbb{R}} % `\newcommand` is used to create a latex command for things we repeat a lot
+\newcommand{\C}{\mathbb{C}} % The usage for this one (for example) is just `\C`
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\rvec}[1]{\reflectbox{\( \vec{\reflectbox{\( #1 \)}} \)}} % Here `[1]` means that the command takes one argument, which in the definition is used via `#1`. The usage is `\rvec{...}`
+
+% The defined commands above cannot be used outside math mode (due to `\mathbb` and `\vec` that require math mode, it's not a restriction of `\newcommand`). `\newcommand` can be used generally.
+
+% (Ignore this, it's just some messed up latex to define the command after it)
+% Handle spacing for overset
+\makeatletter
+\newcommand{\ovsp}{\undefined}
+\newcommand{\ovval}{\undefined}
+\newlength{\@wholelength}
+\newlength{\@symbollength}
+\newcommand{\oversetsetup}[2]{
+    \settowidth{\@wholelength}{$\displaystyle \overset{#1}{#2}$}
+    \settowidth{\@symbollength}{$\displaystyle #2$}
+    \addtolength{\@wholelength}{-\@symbollength}
+    \setlength{\@wholelength}{0.5\@wholelength}
+    \renewcommand{\ovsp}{\hspace*{\@wholelength}}
+    \renewcommand{\ovval}{\overset{\mathclap{#1}}{#2}}
+}
+\makeatother
+
+% A custom command for `\overset` (demonstrated below)
+\newcommand{\noleftspaceoverset}[2]{\oversetsetup{#1}{#2}\ovval\ovsp}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% The code before `\begin{document}` is called the "preamble"
+% Now (after `\begin{document}`) we start to add content into our document
+
+
+% Creates a formated by latex document title using the title and author we've specified above
+\maketitle
+
+% Creates a table of contents
+\tableofcontents
+
+% Changes the page
+\clearpage
+
+
+%%%%%
+\section{Section Title}
+
+\subsection{Subsection Title}
+
+Μπορούμε να γράψουμε και ελληνικά, αλλά συνεχίζω με αγγλικά γιατί τα ελληνικά με ταλαιπωρούν στον editor που χρησιμοποιώ.
+
+% Ampersand (&) is a special character in latex, use `\&` if you want to write it
+The purpose of this demo is to be simple \& minimal in code yet cover all essential use cases.
+
+Text quoting: `single quotes' and ``double quotes''
+
+\textbf{Boldface text}. \textit{Italized text}. \underline{Underlined text}. (Avoid underlined text if formal writing, it is ugly.)
+
+A single new line in code
+does nothing.
+
+But leaving a blank line changes the paragraph in text.
+
+This is the way to force a line change\\
+yet staying in the same paragraph. (Unusual to use in text.)
+
+Now, let's get down to math.
+
+Usually we need to write maths in two ways:
+\begin{enumerate}
+    \item Either within text (some symbols become smaller for better appearance)
+    \item Or outside text
+\end{enumerate}
+
+% For within-text maths, we may include them either in $...$ or in \(...\)
+For example, within text math look like this \( \int_{- \infty}^{\infty} f (x) \: d x \) or $ \sum_{n= - \infty}^{\infty} a_n $, and outside text like this
+\begin{align*}
+    \int_{- \infty}^{\infty} f (x) \: d x \\
+    \sum_{n= - \infty}^{\infty} a_n
+\end{align*}
+
+% As you can see the spaces in code inside math mode don't matter, latex handles spacing.
+% The `\:` was used to add a small space (just for beauty, not important).
+
+% The `align` environment is just one way to do this, but a very convenient one for math formatting as we will see below.
+% The asterisk in the `align` environment above is used to avoid the equation numbering.
+% the `\\` inside `align` is to change line (it's not the same as in text, here it is very usual to use).
+
+% Be careful: if you leave a blank line in the `align` environment you will get a "Runaway argument" error.
+
+Here are the same equations but numbered
+\begin{align}
+    \int_{- \infty}^{\infty} f (x) \: d x \\
+    \sum_{n= - \infty}^{\infty} a_n
+\end{align}
+
+\subsection{Changing subsection just for show}
+
+% `align` is named that way because it can align nicely
+% All the equations in different lines are aligned at the point where the `&` character indicates
+
+Aligning equations
+\begin{align}
+    F (x) &= \int_{- \infty}^{x} f (t) \: d t \\
+          &= \int_{- \infty}^{0} f (t) \: d t + \int_{0}^{x} f (t) \: d t
+\end{align}
+
+\section{Changing section just for show}
+
+The equations are numbered, but we can't refer to that number unless we label it.
+\begin{align}
+    F (x) &= \int_{- \infty}^{x} f (t) \: d t \notag \\ % `\notag` skips to number this one
+    &= \int_{- \infty}^{x} f (t) \: d t \label{eq:a_custom_label_name} \\ % we give a descriptive name for this equation ("eq:" is not mandatory, it's just to help us know that this label is for an equation, since we can label sections, figures, tables, etc)
+          &= \int_{- \infty}^{0} f (t) \: d t + \int_{0}^{x} f (t) \: d t \label{eq:another_label_name}
+\end{align}
+
+Now, we can refer to these equations like this for the first one \eqref{eq:a_custom_label_name}, and for the second one \eqref{eq:another_label_name}.
+
+We can add subscript and superscript in math mode like this: \( x^2, x^{12}, x_2, x_{12}, x_2^3, x_{12}^{34} \).
+
+% Include what's after `^` and `_` with `{...}` if it is more than one character
+Observe the wrong rendering: \( x^12, x_12 \)
+
+% Latex handles equation numbering, you don't have to worry about it at all.
+% If you write another equation or you do something that makes numbering to change, everything will be updated automatically.
+
+Now, let's add a figure.
+
+% The more general way to refer to a label is via `\ref`
+% Before, we saw `\eqref` that adds the parentheses around the reference
+% It doesn't matter if we refer to something before the `\label` has defined it
+
+The figure \ref{fig:task1a_diagrams} shows some diagrams.
+
+\begin{figure}[t] % The option in `[...]` controls the positioning. The option `t` makes the figure to go to the top of a page (latex decides which page, tries to find the best). We can change it to `H` to force it go at the same point in the document text as in code.
+    \centering
+    \includegraphics[width=.8\textwidth]{task1a_figure.pdf} % The coefficient `.8` scales the width of the figure. It could be different, or it could not even be there (which is equivalent to being 1)
+    \caption{Some text for description}
+    \label{fig:task1a_diagrams}
+\end{figure}
+
+\section{Other Things}
+\label{sec:other_things} % A label to this section.
+
+\subsection{Other Things Subsection}
+\label{subsec:other_things} % A label to this subsection.
+
+Just a reference to this section: \ref{sec:other_things}.
+
+Just a reference to this subsection: \ref{subsec:other_things}.
+
+If we want to write some text in math mode it's going to be ugly if we do it directly.
+\begin{align*}
+    \frac{numerator of the fraction}{denominator of the fraction} \ll \frac{\text{numerator of the fraction}}{\text{denominator of the fraction}} % better use `\text{...}` to leave math mode for a while
+\end{align*}
+
+In maths, the parentheses, etc, may be smaller than what's inside them, making it look ugly.
+\begin{align*}
+    (\frac{1}{2} + \frac{1}{3}) \\
+    [\frac{1}{2} + \frac{1}{3}] \\
+    \{ \frac{1}{2} + \frac{1}{3} \}
+\end{align*}
+
+% For such cases we use `\left` and `\right` that automatically match the right size
+
+This is better
+\begin{align*}
+    \left( \frac{1}{2} + \frac{1}{3} \right) \\
+    \left[ \frac{1}{2} + \frac{1}{3} \right] \\
+    \left\{ \frac{1}{2} + \frac{1}{3} \right\} \\
+    \left[ -\frac{1}{2}, \frac{1}{3} \right) % Even for different delimiters, e.g., math intervals
+\end{align*}
+
+Bullet points
+\begin{itemize}
+    \item First bullet
+    \item Second bullet
+    \item Of course we can write maths in here like this \( x^2 \) or like this
+        \begin{align*}
+            x^2
+        \end{align*}
+    \item Last bullet
+\end{itemize}
+
+Enumerated points
+\begin{enumerate}
+    \item First thing
+    \item Second thing
+    \item Of course we can write maths in here as well
+    \item Last thing
+\end{enumerate}
+
+Other stuff
+\begin{align*}
+    \implies, \Rightarrow, \iff, \Leftrightarrow, \ne, \triangleq \\ % `\neq` is the same as `\ne`
+    \leq, \geq, \ll, \gg \\
+    \oplus, \odot \\
+    \in, \not\in, \forall, \exists \\
+    \supseteq, \supset, \subseteq, \subset \\
+    f : \R^{n \times m} \to \C \\
+    \sqrt{\frac{1}{2}} \\
+    | \frac{1}{2} |, \left| \frac{1}{2} \right|, \lVert \frac{1}{2} \rVert, \left\lVert \frac{1}{2} \right\rVert \\
+    \Re (z), \Im (Z) \\
+    \sin x, \cos (x), \sinc (x) \\
+    \log_{10} (x) \\
+    \max_{x}, \argmax_{x}, \min_x, \argmin_{x} \\ % single character after `_`, we can omit `{...}` if we want
+    x_{m_{k'}} \\
+    \bar{h}, \hat{h}, \tilde{h} \\
+    \mathsf{SNR}^{\text{dB}}_{\text{Tx,4QAM}} \\
+    \langle g, h \rangle, \left\langle \frac{g}{2}, h \right\rangle \\
+    \Pr (A), \E [X] \\
+    x \in \Z, y \in \R, z \in \C \\
+    \vec{a}, \rvec{g} \\
+    x \overset{\mathcal{F}}{\rightleftharpoons} X \\
+    x (t) = \mathcal{F}^{-1} \{ X (f) \} \\
+    \mathbf{x}, \bm{ξ \xi} % `\mathbf` doesn't work for greek letters (don't ask me why)
+\end{align*}
+
+\begin{align}
+    f (x) &= \text{some random algebra} \notag \\
+          &= \text{still some random algebra} \notag \\
+          &= e^x \label{eq:some_equation_name}
+\end{align}
+
+\begin{align*}
+    h (x) &= \underbrace{e^{-2 x} \cdot e^{3 x}}_{e^x} + \text{ some random algebra} \\
+          &= e^x + f (x) \\
+          &\noleftspaceoverset{\eqref{eq:some_equation_name}}{=} e^x + e^x \\ % if you change `\noleftspaceoverset` (our custom command) to `\overset` (the latex command) you will see the difference
+          &= 2 e^x
+\end{align*}
+
+\begin{align*}
+    h (x) =
+    \begin{dcases}
+        x & \text{if \ } x \geq 0 \\
+        0 & \text{otherwise}
+    \end{dcases}
+\end{align*}
+
+\begin{align*}
+    \mathbf{A} =
+    \begin{bmatrix}
+        a_{1,1} & a_{1,2} & \cdots & a_{1,n} \\
+        a_{2,1} & a_{2,2} & \cdots & a_{2,n} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{m,1} & a_{m,2} & \cdots & a_{m,n}
+    \end{bmatrix}
+\end{align*}
+
+% At the end of the `bmatrix` environment, you can add a subscript and/or a superscript. E.g., you could add `^T` right after `\end{bmatrix}` to denote its transpose.
+
+Some \texttt{code fonts} for in-text usage.
+
+A block of code:
+\begin{verbatim}
+    >>> fftxaxis(3)
+    array([-0.33333333,  0.        ,  0.33333333])
+# Careful: spacing in the beginning appears in the document
+\end{verbatim}
+
+\begin{table}[H] % The option in `[...]` is for positioning (the same as in `figure` environment)
+    \centering
+    \begin{tabular}{r|cc} % 3 columns: the 1st is right-aligned (hence the `r`), the 2nd and 3rd are center-aligned (hence the `c`), between the 1st and 2nd column there is a line (hence the `|`). `l` would be used if we wanted a left-aligned column. If you put another `|` after the one there, there will be a double vertical line.
+        a & bb & ccc \\ % `&` separates the columns, `\\` separates the rows
+        \hline % puts a horizontal line
+        ddd & e & f \\
+        gg & hhhh & ii
+    \end{tabular}
+
+    \caption{Some descriptions}
+    \label{tab:some_label_different_from_the_others}
+\end{table}
+
+For show, a reference to the above table: \ref{tab:some_label_different_from_the_others}.
+
+% Of course, in any case we can skip a `\label{...}` if we are never going to make a reference to it.
+
+For the \texttt{tabular} environment, check this out \url{https://www.tablesgenerator.com/}.
+
+\end{document}

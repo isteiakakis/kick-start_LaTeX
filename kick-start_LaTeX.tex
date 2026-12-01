@@ -8,7 +8,6 @@
 \usepackage[margin=1in,includeheadfoot]{geometry}
 
 \usepackage{babel}
-\usepackage{alphabeta}
 
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
 
@@ -32,7 +31,7 @@
 
 % Title, author
 \title{Kick-start \LaTeX}
-\author{Ioannis-Leonidas Steiakakis}
+\author{Ioannis-Leonidas Steiakakis (\texttt{isteiakakis@tuc.gr})}
 
 % Configure the equation numbering to be like this: (<section_number>.<equation_number>)
 \numberwithin{equation}{section} % If you comment it out, then there will be the standard sequential numbering
@@ -83,8 +82,6 @@
 \section{Section Title}
 
 \subsection{Subsection Title}
-
-Μπορούμε να γράψουμε και ελληνικά, αλλά συνεχίζω με αγγλικά γιατί τα ελληνικά με ταλαιπωρούν στον editor που χρησιμοποιώ.
 
 % Ampersand (&) is a special character in latex, use `\&` if you want to write it; the same holds for the dollar sign ($)
 The purpose of this demo is to be simple \& minimal in code yet cover all essential use cases.
@@ -172,13 +169,13 @@ Now, let's add a figure.
 % Before, we saw `\eqref` that adds the parentheses around the reference
 % It doesn't matter if we refer to something before the `\label` has defined it
 
-The figure \ref{fig:task1a_diagrams} shows some diagrams.
+The figure \ref{fig:2x3_subplot} shows some diagrams.
 
 \begin{figure}[t] % The option in `[...]` controls the positioning. The option `t` makes the figure to go to the top of a page (latex decides which page, tries to find the best). We can change it to `H` to force it go at the same point in the document text as in code.
     \centering
-    \includegraphics[width=.8\textwidth]{task1a_figure.pdf} % The coefficient `.8` scales the width of the figure. It could be different, or it could not even be there (which is equivalent to being 1)
+    \includegraphics[width=.8\textwidth]{figure_file.pdf} % The coefficient `.8` scales the width of the figure. It could be different, or it could not even be there (which is equivalent to being 1)
     \caption{Some text for description}
-    \label{fig:task1a_diagrams}
+    \label{fig:2x3_subplot}
 \end{figure}
 
 % Change the page
@@ -265,7 +262,7 @@ Other stuff
     \mathsf{SNR}^{\text{dB}}_{\text{Tx,4QAM}} \\
     x \overset{\mathcal{F}}{\rightleftharpoons} X \\
     x (t) = \mathcal{F}^{-1} \{ X (f) \} \\
-    \mathbf{x}, \bm{ξ \xi} % `\mathbf` doesn't work for greek letters (don't ask me why)
+    \mathbf{x}, \bm{\xi} % `\mathbf` doesn't work for greek letters (don't ask me why)
 \end{align*}
 
 For maths, one may prefer to use \( \ell \) instead of \( l \).
@@ -294,9 +291,9 @@ Some \texttt{code fonts} for in-text usage.
 
 A block of code:
 \begin{verbatim}
-    >>> fftxaxis(3)
-    array([-0.33333333,  0.        ,  0.33333333])
-# Careful: spacing in the beginning appears in the document
+>>> np.fft.fftshift(np.fft.fftfreq(3))
+array([-0.33333333,  0.        ,  0.33333333])
+    # Careful: spacing in the beginning appears in the document
 \end{verbatim}
 
 \begin{table}[H] % The option in `[...]` is for positioning (the same as in `figure` environment)
@@ -318,6 +315,6 @@ For show, a reference to the above table: \ref{tab:some_label_different_from_the
 
 For the \texttt{tabular} environment, check this out \url{https://www.tablesgenerator.com/}.
 
-This was a fast-track introduction to \LaTeX. You can also check this out (if you want) for more details \url{https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes} or just start using it immediately.
+This was a fast-track introduction to \LaTeX. You may also check this out for more details \url{https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes} or just start using it immediately.
 
 \end{document}
